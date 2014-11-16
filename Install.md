@@ -1,0 +1,121 @@
+These are the detailed steps to run the DB2 plugins with JNRPE.
+
+* Download and install JNRPE from jnrpe.it. The official binary failes are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
+ * Once download it, you just need to extract the files.
+ * Let's suppose you extracted at /opt/jnrpe/
+* Download a stable release of this project from https://github.com/angoca/db2-jnrpe/releases
+ * You can build your own release from the sources via Maven. The following command will generate the necessary jar file.
+  * mvn package
+* Download the required libraries
+  * Hikari CP for Java 6 and 7
+   * Site: https://github.com/brettwooldridge/HikariCP
+   * Files: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
+  * JavaAssist (Dependency of Hikari CP)
+   * Site: http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/
+   * Files: https://github.com/jboss-javassist/javassist/releases
+  * SLF4J API (Dependency of Hikari CP)
+   * Site: http://www.slf4j.org/
+   * Files: http://www.slf4j.org/download.html
+* Create a directory for the DB2 plugins in JNRPE. Let's called it db2.
+
+    /opt/jnrpe/plugins/db2
+
+* Copy all the downloaded jars into the previously created db2 directory.
+* Copy the DB2 driver in the same directory. It is normally in the following directory and it is called db2jcc4.jar:
+
+    /opt/ibm/db2/v10.5/java
+
+* Check the plugin and its libraries are correctly installed by running `jnrpe` interactively:
+
+    /opt/jnrpe/bin/jnrpe -c /opt/jnrpe/etc/jnrpe.ini -i
+
+* Once in the console, type help to see if the plugin was loaded:
+
+    JNRPE> help
+    Available commands are : 
+      * command:check_test
+      * exit
+      * help
+      * plugin:CHECK_BUFFER_POOL_HIT_RATIO
+    JNRPE>
+
+* If you see the DB2 plugins, in this case plugin:CHECK_BUFFER_POOL_HIT_RATIO, it means the jar was successfully loaded.
+* Now, it is necessary to check it work correctly. Just call it with the right parameters. You can get help about the plugin and its parameters by calling the help
+
+    JNRPE> help plugin:CHECK_BUFFER_POOL_HIT_RATIO
+    Command Line: 
+      plugin:CHECK_BUFFER_POOL_HIT_RATIO  [-h <Hostname/IP> -p <PortNumber> -d <DatabaseName> -u <Username> -P <Password> -w <Threshold> -c <Threshold> -b <BufferpooNamel> -T         <Threshold> -M]                                                                                                                               
+    Usage:
+      -h|-p|-d|-u|-P|-w|-c|-b|-T|-M                                                                                                               
+        -h (--hostname) Hostname/IP         Hostname where the database resides                                                                   
+        -p (--port) PortNumber              Port number of the instance                                                                           
+        -d (--database) DatabaseName        Name of the database                                                                                  
+        -u (--username) Username            Username to connect to the database                                                                   
+        -P (--password) Password            Password                                                                                              
+        -w (--warning) Threshold            The warning threshold                                                                                 
+        -c (--critical) Threshold           The critical threshold                                                                                
+        -b (--bufferpool) BufferpooNamel    Name of the bufferpool to check                                                                       
+        -T (--threshold) Threshold          Configure a threshold. Format :                                                                       
+                                            metric={metric},ok={range},warn={range},crit={range},unit={unit},prefix={SI prefix}                   
+        -M (--metadata)                     Metadata of the cached values                                                                         
+
+    JNRPE> 
+
+* Let's test it with the sample database in the local server. You probably need to change that for your own database:
+
+    JNRPE> plugin:CHECK_BUFFER_POOL_HIT_RATIO -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+
+If the plugin answer something correct, it means it is ready to be used. In this particular case, the plugin will retrieve at the first call:
+
+    JNRPE> plugin:CHECK_BUFFER_POOL_HIT_RATIO -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+    CHECK_BUFFER_POOL_HIT_RATIO : UNKNOWN - Values have not been gathered
+
+The following call to the plugin will retrieve the right values.
+* Exit from the interactive mode.
+* Once the plugin was tested, you can configure the plugins with a macro in the `ini` file.
+  * /opt/jnrpe/etc/jnrpe.ini
+  * It is necessary to follow the guidelines of JNRPE to define these macros.
+    * Macro name, colon, plugin name with its parameters and arguments
+
+    BP_HIT_RATIO_SAMPLE : CHECK_BUFFER_POOL_HIT_RATIO -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+
+* Execute the interactive mode again, and type help. You will see the new macro:
+
+    JNRPE> help
+    Available commands are : 
+      * command:check_test
+      * command:BP_HIT_RATIO_SAMPLE
+      * exit
+      * help
+      * plugin:CHECK_BUFFER_POOL_HIT_RATIO
+
+* You can check the parameters of a macro by calling help followed by the command name:
+
+    JNRPE> help command:check_bufferpool_hit_ratio
+    Command Line : command:check_bufferpool_hit_ratio -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+
+* If that it correct, call the macro:
+
+    JNRPE> command:check_bufferpool_hit_ratio
+    CHECK_BUFFER_POOL_HIT_RATIO : UNKNOWN - Values have not been gathered
+
+* DB2 Plugin is working and you need to execute JNRPE to test Nagios can reach it.
+
+    /opt/jnrpe/bin/jnrpe -c /opt/jnrpe/etc/jnrpe.ini
+
+* You can use jcheck_nrpe to test the plugins can be executed via NRPE.
+
+    check_nrpe -H localhost -c check_bufferpool_hit_ratio -n
+
+If you get the right output, the JNRPE server is working. You just need to configure Nagios to add the plugin as service.
+
+    define service{
+        host_name               db2server
+        service_description     Bufferpool Hit Ratio for Sample db
+        check_command           check_nrpe_1arg_nossl!check_bufferpool_hit_ratio
+        use                     generic-service
+    }
+
+* Finally, restart the Nagios server, and you will see the new service.
+
+The db2 drivers are not freely available. They have to be retrieved by one of the DB2 clients / products. They are presents in the different editions of the DB2 server (AESE, ESE, AWSE, WSE, Personal, Express, Express-c) and in different clients (Data server client, Runtime data server client, JDBC client)
