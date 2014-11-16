@@ -113,7 +113,7 @@ Macro execution:
     JNRPE> command:check_bufferpool_hit_ratio
     CHECK_BUFFER_POOL_HIT_RATIO : UNKNOWN - Values have not been gathered
 
-* DB2 Plugin is working and you need to execute JNRPE to test Nagios can reach it.
+* DB2 Plugin is working and you need to execute JNRPE to test Nagios can reach it. If JNRPE is already running, then the values will be reloaded automatically.
 
     `/opt/jnrpe/bin/jnrpe -c /opt/jnrpe/etc/jnrpe.ini`
 
