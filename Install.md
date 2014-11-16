@@ -20,7 +20,7 @@ These are the detailed steps to run the DB2 plugins with JNRPE.
    * Files: http://www.slf4j.org/download.html
 * Create a directory for the DB2 plugins in JNRPE. Let's called it db2.
 
-    /opt/jnrpe/plugins/db2
+    `/opt/jnrpe/plugins/db2`
 
 * Copy all the downloaded jars into the previously created db2 directory.
 * Copy the DB2 driver in the same directory. It is normally in the following directory and it is called db2jcc4.jar:
