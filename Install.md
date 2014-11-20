@@ -1,6 +1,6 @@
 These are the detailed steps to run the DB2 plugins with JNRPE.
 
-* Download and install JNRPE from jnrpe.it. The official binary failes are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
+* Download and install JNRPE server from jnrpe.it. The official binary files are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
  * Once download it, you just need to extract the files.
  * Let's suppose you extracted at /opt/jnrpe/
 * Download a stable release of this project from https://github.com/angoca/db2-jnrpe/releases
