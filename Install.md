@@ -91,6 +91,9 @@ Plugin execution:
 
 The following call to the plugin will retrieve the right values.
 * Exit from the interactive mode.
+
+# Configuration
+
 * Once the plugin was tested, you can configure the plugins with a macro in the `ini` file.
   * /opt/jnrpe/etc/jnrpe.ini
   * It is necessary to follow the guidelines of JNRPE to define these macros.
