@@ -1,0 +1,44 @@
+This plugin will check the database load between the last two calls. This plugin was based on the book [IBM DB2 9.7 Advanced Administration Cookbook](https://www.packtpub.com/sites/default/files/3326EN-Chapter-12-Monitoring.pdf)
+
+# Requisites
+
+This script uses the `SNAPDB` administrative view, and it is required to have the necessary right to call it. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.sql.rtn.doc/doc/r0056479.html?cp=SSEPGG_10.5.0%2F3-6-1-4-43&lang=en) for more information.
+
+   db2 grant select on table SNAPDB to user db2inst1
+
+OR
+
+    db2 grant dataaccess on database to user db2inst1
+
+OR
+
+    db2 grant dbadm on database to user db2inst1
+
+# Configuration
+
+## JNRPE
+
+As the other plugins in db2-jnrpe, the Nagios configuration is done in the jnrpe.ini file, where the JNRPE server is installed. It is just necessary to add a line for each server in the `commands` section, with all parameters to connect to the database:
+
+    check_database_load_local_sample : check_database_load -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+
+## Nagios
+
+Once the JNRPE configuration is done, it can be configured in Nagios, but before it can be tested with:
+
+    jcheck_nrpe -H localhost -c check_database_load_local_sample  -n
+
+If the plugin answer correctly, it can be configured in Nagios.
+
+# Usage
+
+The first time the plugin is executed in a database, it will not return values but the UNKNOWN state because there is not a comparison point. The following call, it will return the right values.
+
+When you use the interactive mode of JNRPE, you can see this behavior like this:
+
+    ./jnrpe -c ../etc/jnrpe.ini -i
+    JNRPE> check_database_load_local_sample
+    Check_Database_Load : UNKNOWN - Values have not been gathered
+    JNRPE> check_bufferpool_hit_local_sample
+    Check_Database_Load : OK - Bufferpool IBMDEFAULTBP at member 0 has 1830769 logical reads and 0 physical reads, with a hit ratio of 100,0%.|IBMDEFAULTBP=100,000000;90;95
+ 
