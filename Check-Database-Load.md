@@ -59,3 +59,9 @@ NOTE
 The first read will throw values not gathered, because it is the first time. The second time, the plugin will not have a comparison value, because there are not previous values, and the collected ones correspond to the values since the database was started. The third one, the plugin will have a comparison point and it will return the difference between the last check.
 
 When the database is recycled, the previous values are not longer valid, and the plugin will return the values since the database was restarted. Values after the previous check and when the database was down are unknown.
+
+# Performance data
+
+With the values returned by the plugin, it is easy to identify times when the database has a high load or a low load. You can identify batch processes that are killing the performance, or times when there are many users performing modifications.
+
+This is an example of the performance data:
