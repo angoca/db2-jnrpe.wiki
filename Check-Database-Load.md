@@ -65,3 +65,7 @@ When the database is recycled, the previous values are not longer valid, and the
 With the values returned by the plugin, it is easy to identify times when the database has a high load or a low load. You can identify batch processes that are killing the performance, or times when there are many users performing modifications.
 
 This is an example of the performance data:
+
+![Database load](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Database-load.png)
+
+You can see there is a pick around 9 am. Before that, the database was not used a lot, and the rest of the day, there were around 50 operations (commit, selects, uids) per seconds in average.
