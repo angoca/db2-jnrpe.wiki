@@ -69,4 +69,9 @@ When you use the interactive mode of JNRPE, you can see this behavior like this:
     check_physical_io_per_trans : UNKNOWN - Values have not been gathered
     JNRPE> check_physical_io_per_trans
     check_physical_io_per_trans : OK - Bufferpool IBMDEFAULTBP at member 0 has 1830769 logical reads and 0 physical reads, with a hit ratio of 100,0%.|IBMDEFAULTBP=100,000000;90;95
- 
+
+NOTE
+
+The first read will throw values not gathered, because it is the first time. The second time, the plugin will not have a comparison value, because there are not previous values, and the collected ones correspond to the values since the database was started. The third one, the plugin will have a comparison point and it will return the difference between the last check.
+
+When the database is recycled, the previous values are not longer valid, and the plugin will return the values since the database was restarted. Values after the previous check and when the database was down are unknown.
