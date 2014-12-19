@@ -46,13 +46,11 @@ The first two times the plugin is executed in a database, it will not return val
 
 When you use the interactive mode of JNRPE, you can see this behavior like this:
 
-:warning: TODO Put the right output here.
-
     ./jnrpe -c ../etc/jnrpe.ini -i
     JNRPE> check_database_load_local_sample
-    check_database_load : UNKNOWN - Values have not been gathered
-    JNRPE> check_bufferpool_hit_local_sample
-    check_database_load : OK - Bufferpool IBMDEFAULTBP at member 0 has 1830769 logical reads and 0 physical reads, with a hit ratio of 100,0%.|IBMDEFAULTBP=100,000000;90;95
+    check_database_load : UNKNOWN - Not enough values have been gathered: First snapshot has not been read
+    JNRPE> check_database_load_local_sample
+    Check_Database_Load : OK - The UID load is 0.0(0UID). The Select load is 1.0(6S). The Commit load is 1.0(5C). Last refresh 3s|uidLoad=0,000000;300:;500: selects Load=1,000000;300:;500: commitsLoad=1,000000;300:;500:
 
 NOTE
 
