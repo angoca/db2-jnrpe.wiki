@@ -64,8 +64,6 @@ The first two times the plugin is executed in a database, it will not return val
 
 When you use the interactive mode of JNRPE, you can see this behavior like this:
 
-:warning: TODO Put the right output here.
-
     ./jnrpe -c ../etc/jnrpe.ini -i
     JNRPE> check_physical_io_per_trans
     check_physical_io_per_trans : UNKNOWN - Not enough values have been gathered: First snapshot has not been read
