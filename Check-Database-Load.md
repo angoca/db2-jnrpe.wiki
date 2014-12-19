@@ -32,6 +32,10 @@ As the other plugins in db2-jnrpe, the Nagios configuration is done in the `jnrp
 
     check_database_load_local_sample : check_database_load -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
 
+OR you can create a macro where you pass the values
+
+    check_database_load : check_database_load -h $ARG1$ -p $ARG2$ -d $ARG3$ -u $ARG4$ -P $ARG5$ -w 5000: -c 8000:
+
 ## Nagios
 
 Once the JNRPE configuration is done, it can be configured in Nagios, but before it can be tested with:
