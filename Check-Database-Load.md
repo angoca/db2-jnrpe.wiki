@@ -48,7 +48,7 @@ Once the plugin answers correctly, it can be configured in Nagios.
 
 # Usage
 
-The first two times the plugin is executed in a database, it will not return values but the UNKNOWN state because there is not a comparison point. In the following calls, it will return the right values.
+The first two times the plugin is executed in a database, it will not return values but the UNKNOWN state because there is not a comparison point. In the following calls, it will return the right values because the plugin has the two required values to perform the comparison.
 
 When you use the interactive mode of JNRPE, you can see this behavior like this:
 
