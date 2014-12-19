@@ -1,0 +1,3 @@
+[![Nagios](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/nagios.jpg)](http://www.nagios.org/)
+
+[![JNRPE](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/jnrpe.png)](http://jnrpe.sourceforge.net/)
