@@ -56,6 +56,8 @@ When you use the interactive mode of JNRPE, you can see this behavior like this:
     JNRPE> check_database_load_local_sample
     check_database_load : UNKNOWN - Not enough values have been gathered: First snapshot has not been read
     JNRPE> check_database_load_local_sample
+    Check_Database_Load : UNKNOWN - Not enough values have been gathered: Second snapshot has not been read
+    JNRPE> check_database_load_local_sample
     Check_Database_Load : OK - The UID load is 0.0(0UID). The Select load is 1.0(6S). The Commit load is 1.0(5C). Last refresh 3s|uidLoad=0,000000;300:;500: selects Load=1,000000;300:;500: commitsLoad=1,000000;300:;500:
 
 NOTE
