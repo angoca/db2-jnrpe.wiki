@@ -42,7 +42,9 @@ Once the JNRPE configuration is done, it can be configured in Nagios, but before
 
     jcheck_nrpe -H localhost -c check_database_load_local_sample  -n
 
-If the plugin answers correctly, it can be configured in Nagios.
+If you create a macro, you will need to pass the required values.
+
+Once the plugin answers correctly, it can be configured in Nagios.
 
 # Usage
 
