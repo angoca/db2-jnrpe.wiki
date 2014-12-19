@@ -68,12 +68,24 @@ When you use the interactive mode of JNRPE, you can see this behavior like this:
 
     ./jnrpe -c ../etc/jnrpe.ini -i
     JNRPE> check_physical_io_per_trans
-    check_physical_io_per_trans : UNKNOWN - Values have not been gathered
+    check_physical_io_per_trans : UNKNOWN - Not enough values have been gathered: First snapshot has not been read
     JNRPE> check_physical_io_per_trans
-    check_physical_io_per_trans : OK - Bufferpool IBMDEFAULTBP at member 0 has 1830769 logical reads and 0 physical reads, with a hit ratio of 100,0%.|IBMDEFAULTBP=100,000000;90;95
+    check_physical_io_per_trans : UNKNOWN - Not enough values have been gathered: Second snapshot has not been read
+    JNRPE> check_physical_io_per_trans
+    Check_Physical_IO_Per_Transaction : OK - The average of physical I/O activity per committed transaction is 0.0(0/3)|IOperTrans=0,000000;15:;20:
 
 NOTE
 
 The first read will throw values not gathered, because it is the first time. The second time, the plugin will not have a comparison value, because there are not previous values, and the collected ones correspond to the values since the database was started. The third one, the plugin will have a comparison point and it will return the difference between the last check.
 
 When the database is recycled, the previous values are not longer valid, and the plugin will return the values since the database was restarted. Values after the previous check and when the database was down are unknown.
+
+# Performance data
+
+With the performance output, you can identify when the database is working more by using the disc more frequently. This allows to distribute your batch jobs in order to reduce the bottlenecks.
+
+This is an example of the performance data:
+
+![IO per transaction](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-IO-per-transaction.png)
+
+In the previous graph, it is possible to identify a high IO usage between midnight and 6 pm. It means, there are a lot of batch processes running.
