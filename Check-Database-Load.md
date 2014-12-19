@@ -28,7 +28,7 @@ OR
 
 ## JNRPE
 
-As the other plugins in db2-jnrpe, the Nagios configuration is done in the jnrpe.ini file, where the JNRPE server is installed. It is just necessary to add a line for each server in the `commands` section, with all parameters to connect to the database:
+As the other plugins in db2-jnrpe, the Nagios configuration is done in the `jnrpe.ini` file, where the JNRPE server is installed. It is just necessary to add a line for each server in the `commands` section, with all parameters to connect to the database:
 
     check_database_load_local_sample : check_database_load -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
 
