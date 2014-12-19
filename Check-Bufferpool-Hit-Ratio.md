@@ -45,3 +45,10 @@ When you use the interactive mode of JNRPE, you can see this behavior like this:
     JNRPE> check_bufferpool_hit_local_sample
     CHECK_BUFFER_POOL_HIT_RATIO : OK - Bufferpool IBMDEFAULTBP at member 0 has 1830769 logical reads and 0 physical reads, with a hit ratio of 100,0%.|IBMDEFAULTBP=100,000000;90;95
  
+# Performance data
+
+The bufferpool hit ratio reflects the performance of the database. Here, we can see a database that has many problems.
+
+This is an example of the performance data:
+
+![Bufferpool Hit Ratio](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Bufferpool-hit-ratio.png)
