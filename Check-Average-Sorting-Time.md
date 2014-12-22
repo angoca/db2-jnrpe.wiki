@@ -1,23 +1,33 @@
-This plugin will check the average sorting time between the last two calls.
+This plugin will check the average sorting time between the last two calls. It is based on the book:[IBM DB2 9.7 Advanced Administration Cookbook](https://www.packtpub.com/sites/default/files/3326EN-Chapter-12-Monitoring.pdf) by Adrian Neagu and Robert Pelletier.
 
-#TODO
+This plugin will take the quantity of all physical reads and divide them by the quantity of commits. The values are taken from two consecutive plugin calls from Nagios.
+
+Those are the used values from the snapdb table:
+
+    SELECT
+     DBPARTITIONNUM,
+     TOTAL_SORT_TIME,
+     TOTAL_SORTS
+    FROM SYSIBMADM.SNAPDB;
+
+Then, the reads are stored in two type of variables: current and previous, and then the operation that calculates the average is:
+
+    average = (this.totalSorts - this.prevTotalSorts)
+              / (this.totalSortTimeSecs - this.prevTotalSortTime);
 
 # Requisites
 
-This script uses the `MON_GET_BUFFERPOOL` table function, and it is required to have the necessary right to call it. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.sql.rtn.doc/doc/r0053942.html?cp=SSEPGG_10.5.0%2F3-6-1-3-10-18&lang=en) for more information.
+This script uses the `SNAPDB` administrative view, and it is required to have the necessary rights to call it. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.sql.rtn.doc/doc/r0056479.html?cp=SSEPGG_10.5.0%2F3-6-1-4-43&lang=en) for more information.
 
-   db2 grant execute on function MON_GET_BUFFERPOOL to user db2inst1
+    db2 grant select on table SNAPDB to user db2inst1
 
 OR
 
     db2 grant dataaccess on database to user db2inst1
+
 OR
 
     db2 grant dbadm on database to user db2inst1
-
-In order to active the previous table function, it is necessary to have the `mon_obj_metrics` configuration parameter at least in `BASE`. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.admin.config.doc/doc/r0054937.html?cp=SSEPGG_10.5.0%2F2-4-4-8-95&lang=en) for more help.
-
-    db2 update db cfg using mon_obj_metrics base
 
 # Configuration
 
@@ -25,13 +35,13 @@ In order to active the previous table function, it is necessary to have the `mon
 
 As the other plugins in db2-jnrpe, the Nagios configuration is done in the `jnrpe.ini` file, where the JNRPE server is installed. It is just necessary to add a line for each server in the `commands` section, with all parameters to connect to the database:
 
-    check_bufferpool_hit_local_sample : CHECK_BUFFER_POOL_HIT_RATIO -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+    check_average_sorting_time_sample : check_average_sorting_time -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
 
 ## Nagios
 
 Once the JNRPE configuration is done, it can be configured in Nagios, but before it can be tested with:
 
-    jcheck_nrpe -H localhost -c check_bufferpool_hit_local_sample  -n
+    jcheck_nrpe -H localhost -c check_average_sorting_time_sample -n
 
 If the plugin answer correctly, it can be configured in Nagios.
 
@@ -42,10 +52,10 @@ The first time the plugin is executed in a database, it will not return values b
 When you use the interactive mode of JNRPE, you can see this behavior like this:
 
     ./jnrpe -c ../etc/jnrpe.ini -i
+    JNRPE> check_average_sorting_time_sample
+    Check_Avergare_Sorting_Time : UNKNOWN - Not enough values have been gathered: First snapshot has not been read
     JNRPE> check_bufferpool_hit_local_sample
-    CHECK_BUFFER_POOL_HIT_RATIO : UNKNOWN - Values have not been gathered
-    JNRPE> check_bufferpool_hit_local_sample
-    CHECK_BUFFER_POOL_HIT_RATIO : OK - Bufferpool IBMDEFAULTBP at member 0 has 1830769 logical reads and 0 physical reads, with a hit ratio of 100,0%.|IBMDEFAULTBP=100,000000;90;95
+    Check_Avergare_Sorting_Time : OK - The average sorting time is 0,0 (0/0)|Avg_sort_time=0,000000;15:;20:
  
 # Performance data
 
@@ -53,4 +63,4 @@ The bufferpool hit ratio reflects the performance of the database. Here, we can 
 
 This is an example of the performance data:
 
-![Bufferpool Hit Ratio](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Bufferpool-hit-ratio.png)
+![Average sorting time](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Avergage-Sorting-Time.png)
