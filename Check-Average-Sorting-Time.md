@@ -1,6 +1,6 @@
 This plugin will check the average sorting time between the last two calls. It is based on the book:[IBM DB2 9.7 Advanced Administration Cookbook](https://www.packtpub.com/sites/default/files/3326EN-Chapter-12-Monitoring.pdf) by Adrian Neagu and Robert Pelletier.
 
-This plugin will take the quantity of all physical reads and divide them by the quantity of commits. The values are taken from two consecutive plugin calls from Nagios.
+This plugin will take the quantity of all time expended in sorts and divide by the quantity of sorts. The values are taken from two consecutive plugin calls from Nagios.
 
 Those are the used values from the snapdb table:
 
