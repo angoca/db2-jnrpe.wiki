@@ -59,8 +59,6 @@ When you use the interactive mode of JNRPE, you can see this behavior like this:
  
 # Performance data
 
-The bufferpool hit ratio reflects the performance of the database. Here, we can see a database that has many problems.
-
 This is an example of the performance data:
 
 ![Average sorting time](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Avergage-Sorting-Time.png)
