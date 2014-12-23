@@ -2,7 +2,7 @@ These are the detailed steps to run the DB2 plugins with JNRPE.
 
 # Prerequisites
 
-In order to run db2-jnrpe, it is necessary to have a supported Java version. The DB2 driver is mainly supported with Java 6 and Java 7. Java 8 is not still supported, and there are other older versions that are still supported. For more information: http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.qb.server.doc/doc/r0011932.html?cp=SSEPGG_10.5.0%2F2-0-1-1&lang=en
+In order to run db2-jnrpe, it is necessary to have a supported Java version. The DB2 driver is mainly supported with Java 6 and Java 7. Java 8 is not still supported. In contrast, other older versions are still supported. For more information, please check the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.qb.server.doc/doc/r0011932.html?cp=SSEPGG_10.5.0%2F2-0-1-1&lang=en)
 
 According to the previous requirement, the Java libraries need to run in the same versions.
 
