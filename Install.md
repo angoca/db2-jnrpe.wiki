@@ -4,14 +4,14 @@ These are the detailed steps to run the DB2 plugins with JNRPE.
 
 In order to run db2-jnrpe, it is necessary to have a supported Java version. The DB2 driver is mainly supported with Java 6 and Java 7. Java 8 is not still supported. In contrast, other older versions are still supported. For more information, please check the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.qb.server.doc/doc/r0011932.html?cp=SSEPGG_10.5.0%2F2-0-1-1&lang=en)
 
-According to the previous requirement, the Java libraries need to run in the same versions.
+According to the previous requirement, the other Java libraries need to run in the same version as the DB2 driver.
 
 # Download
 
-* Download and install JNRPE server from jnrpe.it. The official binary files are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
+* Download and install JNRPE server from www.jnrpe.it. The official binary files are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
  * Once download it, you just need to extract the files.
  * Let's suppose you extracted at /opt/jnrpe/
-* Download a stable release of this project from https://github.com/angoca/db2-jnrpe/releases
+* Download a release of this project from https://github.com/angoca/db2-jnrpe/releases.
  * You can build your own release from the sources via Maven. The following command will generate the necessary jar file.
 
     `mvn package`
@@ -20,10 +20,10 @@ According to the previous requirement, the Java libraries need to run in the sam
   * Hikari CP for Java 6 and 7
    * Site: https://github.com/brettwooldridge/HikariCP
    * Files: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
-  * JavaAssist (Dependency of Hikari CP)
+  * JavaAssist (Hikari CP dependency)
    * Site: http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/
    * Files: https://github.com/jboss-javassist/javassist/releases
-  * SLF4J API (Dependency of Hikari CP)
+  * SLF4J API (Hikari CP dependency)
    * Site: http://www.slf4j.org/
    * Files: http://www.slf4j.org/download.html
 
@@ -51,17 +51,21 @@ Help command:
       * command:check_test
       * exit
       * help
-      * plugin:CHECK_BUFFER_POOL_HIT_RATIO
+      * plugin:check_average_sorting_time
+      * plugin:check_bufferpool_hit_ratio
+      * plugin:check_database_load
+      * plugin:check_physical_io_per_trans
+      * plugin:check_sorting_time_per_transaction
     JNRPE>
 
-* If you see the DB2 plugins, in this case plugin:CHECK_BUFFER_POOL_HIT_RATIO, it means the jar was successfully loaded.
-* Now, it is necessary to check it work correctly. Just call it with the right parameters. You can get help about the plugin and its parameters by calling the help.
+* If you see the DB2 plugins, in this case plugin:check_bufferpool_hit_ratio, it means the jar was successfully loaded.
+* Now, it is necessary to check if it work correctly. Just call it with the right parameters. You can get help about the plugin and its parameters by calling the help.
 
 Plugin command:
 
-    JNRPE> help plugin:CHECK_BUFFER_POOL_HIT_RATIO
+    JNRPE> help plugin:check_bufferpool_hit_ratio
     Command Line: 
-      plugin:CHECK_BUFFER_POOL_HIT_RATIO  [-h <Hostname/IP> -p <PortNumber> -d <DatabaseName> -u <Username> -P <Password> -w <Threshold> -c <Threshold> -b <BufferpooNamel> -T         <Threshold> -M]                                                                                                                               
+      plugin:check_bufferpool_hit_ratio[-h <Hostname/IP> -p <PortNumber> -d <DatabaseName> -u <Username> -P <Password> -w <Threshold> -c <Threshold> -b <BufferpooNamel> -T         <Threshold> -M]                                                                                                                               
     Usage:
       -h|-p|-d|-u|-P|-w|-c|-b|-T|-M                                                                                                               
         -h (--hostname) Hostname/IP         Hostname where the database resides                                                                   
@@ -80,13 +84,13 @@ Plugin command:
 
 * Let's test it with the sample database in the local server. You probably need to change that for your own database:
 
-    `JNRPE> plugin:CHECK_BUFFER_POOL_HIT_RATIO -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1`
+    `JNRPE> plugin:check_bufferpool_hit_ratio-h localhost -p 50000 -d sample -u db2inst1 -P db2inst1`
 
 If the plugin answer something correct, it means it is ready to be used. In this particular case, the plugin will retrieve at the first call:
 
 Plugin execution:
 
-    JNRPE> plugin:CHECK_BUFFER_POOL_HIT_RATIO -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+    JNRPE> plugin:check_bufferpool_hit_ratio-h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
     CHECK_BUFFER_POOL_HIT_RATIO : UNKNOWN - Values have not been gathered
 
 The following call to the plugin will retrieve the right values.
