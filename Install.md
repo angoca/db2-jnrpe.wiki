@@ -65,7 +65,7 @@ Plugin command:
 
     JNRPE> help plugin:check_bufferpool_hit_ratio
     Command Line: 
-      plugin:check_bufferpool_hit_ratio[-h <Hostname/IP> -p <PortNumber> -d <DatabaseName> -u <Username> -P <Password> -w <Threshold> -c <Threshold> -b <BufferpooNamel> -T         <Threshold> -M]                                                                                                                               
+      plugin:check_bufferpool_hit_ratio[-h <Hostname/IP> -p <PortNumber> -d <DatabaseName> -u <Username> -P <Password> -w <Threshold> -c <Threshold> -b <BufferpooNamel> -T <Threshold> -M]                                                                                                                               
     Usage:
       -h|-p|-d|-u|-P|-w|-c|-b|-T|-M                                                                                                               
         -h (--hostname) Hostname/IP         Hostname where the database resides                                                                   
@@ -90,8 +90,8 @@ If the plugin answer something correct, it means it is ready to be used. In this
 
 Plugin execution:
 
-    JNRPE> plugin:check_bufferpool_hit_ratio-h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
-    CHECK_BUFFER_POOL_HIT_RATIO : UNKNOWN - Values have not been gathered
+    JNRPE> plugin:check_bufferpool_hit_ratio -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
+    Check_Bufferpool_Hit_Ratio : UNKNOWN - Values have not been gathered
 
 The following call to the plugin will retrieve the right values.
 * Exit from the interactive mode.
