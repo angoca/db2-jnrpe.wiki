@@ -63,4 +63,4 @@ This is an example of the performance data:
 
 TODO
 
-![Average sorting time](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Avergage-Sorting-Time.png)
+![Average sorting time](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Sorting-Time-Per-Transaction.png)
