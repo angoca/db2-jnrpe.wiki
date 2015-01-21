@@ -164,6 +164,18 @@ Service definition:
 
 The db2 drivers are not freely available. They have to be retrieved by one of the DB2 clients / products. They are presents in the different editions of the DB2 server (AESE, ESE, AWSE, WSE, Personal, Express, Express-c) and in different clients (Data server client, Runtime data server client, JDBC client)
 
- * You can build your own release from the sources via Maven. The following command will generate the necessary jar file.
+# Other way to make it run
+
+## Bundle
+
+As part of the release, there is a bundle that includes almost all necessary libraries. You can download it, and just add the DB2 JDBC driver. This driver cannot be included in the bundle because of the license.
+
+You download it from [releases](https://github.com/angoca/db2-jnrpe/releases):
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-db2-jnrpe-bundle.PNG)
+And then just extract it.
+
+## Maven
+
+ * You can build your own release from the sources via Maven (`git clone`). The following command will generate the necessary jar file.
 
     `mvn package`
