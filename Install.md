@@ -168,7 +168,7 @@ The db2 drivers are not freely available. They have to be retrieved by one of th
 
 ## Bundle
 
-As part of the release, there is a bundle that includes almost all necessary libraries. You can download it, and just add the DB2 JDBC driver. This driver cannot be included in the bundle because of the license.
+As part of the release, there is a bundle that includes almost all necessary libraries. You can download it, and just add the DB2 JDBC driver. This IBM driver cannot be included in the bundle because of the license.
 
 You download it from [releases](https://github.com/angoca/db2-jnrpe/releases):
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-db2-jnrpe-bundle.PNG)
