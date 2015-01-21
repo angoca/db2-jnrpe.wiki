@@ -164,7 +164,7 @@ Service definition:
 
 The db2 drivers are not freely available. They have to be retrieved by one of the DB2 clients / products. They are presents in the different editions of the DB2 server (AESE, ESE, AWSE, WSE, Personal, Express, Express-c) and in different clients (Data server client, Runtime data server client, JDBC client)
 
-# Other way to make it run
+# Other ways to make it run
 
 ## Bundle
 
