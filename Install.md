@@ -9,23 +9,26 @@ According to the previous requirement, the other Java libraries need to run in t
 # Download
 
 * Download and install JNRPE server from www.jnrpe.it. The official binary files are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-jnrpe-1.PNG)
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-jnrpe-2.PNG)
  * Once download it, you just need to extract the files.
  * Let's suppose you extracted at /opt/jnrpe/
-* Download a release of this project from https://github.com/angoca/db2-jnrpe/releases.
- * You can build your own release from the sources via Maven. The following command will generate the necessary jar file.
 
-    `mvn package`
+    `tar -zxf jnrpe-server-2.0.4-bin.tar.gz`
+
+* Download a release of this project from https://github.com/angoca/db2-jnrpe/releases.
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-db2-jnrpe.PNG)
 
 * Download the required libraries
   * Hikari CP for Java 6 and 7
    * Site: https://github.com/brettwooldridge/HikariCP
-   * Files: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
+   * **Files**: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-hikari-1.PNG)
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-hikari-2.PNG)
   * JavaAssist (Hikari CP dependency)
    * Site: http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/
-   * Files: https://github.com/jboss-javassist/javassist/releases
-  * SLF4J API (Hikari CP dependency)
-   * Site: http://www.slf4j.org/
-   * Files: http://www.slf4j.org/download.html
+   * **Files**: https://github.com/jboss-javassist/javassist/releases
+![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-javaassist.PNG)
 
 # Installation
 
@@ -153,3 +156,7 @@ Service definition:
 * Finally, restart the Nagios server, and you will see the new service.
 
 The db2 drivers are not freely available. They have to be retrieved by one of the DB2 clients / products. They are presents in the different editions of the DB2 server (AESE, ESE, AWSE, WSE, Personal, Express, Express-c) and in different clients (Data server client, Runtime data server client, JDBC client)
+
+ * You can build your own release from the sources via Maven. The following command will generate the necessary jar file.
+
+    `mvn package`
