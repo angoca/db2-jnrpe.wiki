@@ -9,12 +9,17 @@ According to the previous requirement, the other Java libraries need to run in t
 # Download
 
 * Download and install JNRPE server from www.jnrpe.it. The official binary files are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
+ * From the `Files` section, in jnrpe project site at SourceForge.
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-jnrpe-1.PNG)
+ * Once the most version has been selected, download the `bin` file (`tar.gz` for Linux).
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-jnrpe-2.PNG)
- * Once download it, you just need to extract the files.
- * Let's suppose you extracted at /opt/jnrpe/
+ * Once download it, you just need to extract the files. Let's suppose you extracted at /opt/jnrpe/
 
-    `tar -zxf jnrpe-server-2.0.4-bin.tar.gz`
+    tar -zxf jnrpe-server-2.0.4-bin.tar.gz
+
+ * The final directory where the binaries are stored is for the 2.0.4 version:
+
+    /opt/jnrpe/jnrpe-server-2.0.4
 
 * Download a release of this project from https://github.com/angoca/db2-jnrpe/releases.
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-db2-jnrpe.PNG)
@@ -23,7 +28,9 @@ According to the previous requirement, the other Java libraries need to run in t
   * Hikari CP for Java 6 and 7
    * Site: https://github.com/brettwooldridge/HikariCP
    * **Files**: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
+    * From Maven central repository, choose the most recent version:
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-hikari-1.PNG)
+    * Once there, download the bundle (jar).
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-hikari-2.PNG)
   * JavaAssist (Hikari CP dependency)
    * Site: http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/
