@@ -9,50 +9,50 @@ According to the previous requirement, the other Java libraries need to run in t
 # Download
 
 * Download and install JNRPE server from www.jnrpe.it. The official binary files are published at http://sourceforge.net/projects/jnrpe/files/jnrpe/
- * From the `Files` section, in jnrpe project site at SourceForge.
+ * From the `Files` section, in the jnrpe project site at SourceForge, choose the most recent stable version.
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-jnrpe-1.PNG)
  * Once the most version has been selected, download the `bin` file (`tar.gz` for Linux).
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-jnrpe-2.PNG)
- * Once download it, you just need to extract the files. Let's suppose you extracted at /opt/jnrpe/
+ * Once downloaded, you just need to extract the files. Let's suppose you extracted at `/opt/jnrpe/`
 
-    tar -zxf jnrpe-server-2.0.4-bin.tar.gz
+    `tar -zxf jnrpe-server-2.0.4-bin.tar.gz`
 
- * The final directory where the binaries are stored is for the 2.0.4 version:
+ * The final directory for the 2.0.4 version where the binaries are stored is:
 
-    /opt/jnrpe/jnrpe-server-2.0.4
+    `/opt/jnrpe/jnrpe-server-2.0.4`
 
 * Download a release of this project from https://github.com/angoca/db2-jnrpe/releases.
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-db2-jnrpe.PNG)
 
 * Download the required libraries
-  * Hikari CP for Java 6 and 7
-   * Site: https://github.com/brettwooldridge/HikariCP
-   * **Files**: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
-    * From Maven central repository, choose the most recent version:
+ * Hikari CP for Java 6 and 7
+  * Site: https://github.com/brettwooldridge/HikariCP
+  * **Files**: http://mvnrepository.com/artifact/com.zaxxer/HikariCP-java6
+   * From Maven central repository, choose the most recent version:
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-hikari-1.PNG)
-    * Once there, download the bundle (jar).
+   * Once there, download the bundle (jar).
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-hikari-2.PNG)
-  * JavaAssist (Hikari CP dependency)
-   * Site: http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/
-   * **Files**: https://github.com/jboss-javassist/javassist/releases
+ * JavaAssist (Hikari CP dependency)
+  * Site: http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/
+  * **Files**: https://github.com/jboss-javassist/javassist/releases
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-javaassist.PNG)
 
 # Installation
 
-* Create a directory for the DB2 plugins in JNRPE. Let's called it db2.
+* Create a directory for the DB2 plugins in JNRPE. Let's call it db2.
 
-    `/opt/jnrpe/plugins/db2`
+    `/opt/jnrpe/jnrpe-server-X.X.X/plugins/db2`
 
 * Copy all the downloaded jars into the previously created db2 directory.
-* Copy the DB2 driver in the same directory. It is normally in the following directory and it is called db2jcc4.jar:
+* Copy the DB2 driver in the same directory. It is normally in the following directory and it is called `db2jcc4.jar`:
 
     `/opt/ibm/db2/v10.5/java`
 
 * Check the plugin and its libraries are correctly installed by running `jnrpe` interactively:
 
-    `/opt/jnrpe/bin/jnrpe -c /opt/jnrpe/etc/jnrpe.ini -i`
+    `/opt/jnrpe/jnrpe-server-X.X.X/bin/jnrpe -c /opt/jnrpe/jnrpe-server-X.X.X/etc/jnrpe.ini -i`
 
-* Once in the console, type help to see if the plugin was loaded.
+* Once in the console, type `help` to see if the plugin was loaded.
 
 Help command:
 
@@ -96,20 +96,20 @@ Plugin command:
 
     `JNRPE> plugin:check_bufferpool_hit_ratio-h localhost -p 50000 -d sample -u db2inst1 -P db2inst1`
 
-If the plugin answer something correct, it means it is ready to be used. In this particular case, the plugin will retrieve at the first call:
+If the plugin answer something correct, it means it is ready to be used. For this particular plugin, at the first call the plugin will not retrieve values because it does not have a comparison point. It is necessary to call it twice in order to get a good answer from the plugin:
 
-Plugin execution:
+First execution of the plugin:
 
     JNRPE> plugin:check_bufferpool_hit_ratio -h localhost -p 50000 -d sample -u db2inst1 -P db2inst1
     Check_Bufferpool_Hit_Ratio : UNKNOWN - Values have not been gathered
 
 The following call to the plugin will retrieve the right values.
-* Exit from the interactive mode.
+* Exit from the interactive mode (`exit`).
 
 # Configuration
 
 * Once the plugin was tested, you can configure the plugins with a macro in the `ini` file.
-  * /opt/jnrpe/etc/jnrpe.ini
+  * `/opt/jnrpe/jnrpe-server-X.X.X/etc/jnrpe.ini`
   * It is necessary to follow the guidelines of JNRPE to define these macros.
     * Macro name, colon, plugin name with its parameters and arguments
 
