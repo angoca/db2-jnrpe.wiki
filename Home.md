@@ -4,3 +4,7 @@ The wiki provides information about how to install the plugins, and explain the 
 
  * Install the plugin in the the framework and configure everything.
  * Description of each plugin.
+
+This is the list of available plugins:
+
+ * [Check Average Sorting Time](Check-Average-Sorting-Time)
