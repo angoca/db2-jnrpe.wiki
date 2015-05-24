@@ -8,3 +8,7 @@ The wiki provides information about how to install the plugins, and explain the 
 This is the list of available plugins:
 
  * [Check Average Sorting Time](Check-Average-Sorting-Time)
+ * [Check Bufferpool Hit Ratio](Check-Bufferpool-Hit-Ratio)
+ * [Check Database Load](Check-Database-Load)
+ * [Check Physical IO per Transaction](Check-Physical-IO-per-Transaction)
+ * [Check Sorting Time per Transaction](Check-Sorting-Time-per-Transaction)
