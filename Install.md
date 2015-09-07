@@ -47,7 +47,7 @@ If you installed JNRPE with the Jar file, the default install directory is at: `
 
 If you installed JNRPE with the Jar file, the default install directory is at: `/usr/local/JNRPE`
 
-* Copy all the downloaded jars into the previously created db2 directory: `Hikary` and `db2-jnrpe`.
+* Copy all the downloaded jars into the previously created db2 directory: `HikariCP` and `db2-jnrpe`.
 * Copy the DB2 driver in the same directory. It is normally in the following directory and it is called `db2jcc4.jar`:
 
     `/opt/ibm/db2/v10.5/java`
