@@ -21,6 +21,8 @@ According to the previous requirement, the other Java libraries need to run in t
 
     `/opt/jnrpe/jnrpe-server-2.0.4`
 
+If you installed JNRPE with the Jar file, the default install directory is at: `/usr/local/JNRPE`
+
 * Download a release of this project from https://github.com/angoca/db2-jnrpe/releases.
 ![Download db2-jnrpe](https://angoca.github.io/db2-jnrpe/images/down-db2-jnrpe.PNG)
 
@@ -42,6 +44,8 @@ According to the previous requirement, the other Java libraries need to run in t
 * Create a directory for the DB2 plugins in JNRPE. Let's call it db2.
 
     `/opt/jnrpe/jnrpe-server-X.X.X/plugins/db2`
+
+If you installed JNRPE with the Jar file, the default install directory is at: `/usr/local/JNRPE`
 
 * Copy all the downloaded jars into the previously created db2 directory.
 * Copy the DB2 driver in the same directory. It is normally in the following directory and it is called `db2jcc4.jar`:
