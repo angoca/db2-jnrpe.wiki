@@ -13,7 +13,7 @@ OR
 
     db2 grant dbadm on database to user db2inst1
 
-Depending on the given authorization, the user will need the ´´´CONNECT´´´ authority:
+Depending on the given authorization, the user will need the `CONNECT`authority:
 
     db2 grant connect on database to user db2inst1
 
