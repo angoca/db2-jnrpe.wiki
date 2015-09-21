@@ -13,6 +13,10 @@ OR
 
     db2 grant dbadm on database to user db2inst1
 
+Depending on the given authorization, the user will need the ´CONNECT´ authority:
+
+    db2 grant connect on database to user db2inst1
+
 In order to active the previous table function, it is necessary to have the `mon_obj_metrics` configuration parameter at least in `BASE`. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.admin.config.doc/doc/r0054937.html?cp=SSEPGG_10.5.0%2F2-4-4-8-95&lang=en) for more help.
 
     db2 update db cfg using mon_obj_metrics base
