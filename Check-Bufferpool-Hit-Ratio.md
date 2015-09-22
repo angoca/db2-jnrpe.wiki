@@ -5,6 +5,7 @@ This plugin will check the bufferpool hit ratio between the last two calls. Ther
 This script uses the `MON_GET_BUFFERPOOL` table function, and it is required to have the necessary right to call it. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.sql.rtn.doc/doc/r0053942.html?cp=SSEPGG_10.5.0%2F3-6-1-3-10-18&lang=en) for more information.
 
     db2 grant execute on function SYSPROC.MON_GET_BUFFERPOOL to user db2inst1
+    db2 grant execute on function sysproc.ENV_GET_PROD_INFO to user db2inst1
 
 OR
 
