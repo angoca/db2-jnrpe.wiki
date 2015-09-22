@@ -15,6 +15,7 @@ These values are stored in two types of variables in order to retrieve the value
 This script uses the `SNAPDB` administrative view, and it is required to have the necessary rights to call it. Please visit the [KnowledgeCenter](http://www-01.ibm.com/support/knowledgecenter/SSEPGG_10.5.0/com.ibm.db2.luw.sql.rtn.doc/doc/r0056479.html?cp=SSEPGG_10.5.0%2F3-6-1-4-43&lang=en) for more information.
 
     db2 grant select on table SNAPDB to user db2inst1
+    db2 grant execute on function sysproc.ENV_GET_PROD_INFO to user db2inst1
 
 OR
 
