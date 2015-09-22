@@ -6,6 +6,7 @@ This script uses the `MON_GET_BUFFERPOOL` table function, and it is required to 
 
     db2 grant execute on function SYSPROC.MON_GET_BUFFERPOOL to user db2inst1
     db2 grant execute on function sysproc.ENV_GET_PROD_INFO to user db2inst1
+    db2 grant select on table SYSIBMADM.ENV_INST_INFO to user db2inst1
 
 OR
 
