@@ -58,3 +58,17 @@ The bufferpool hit ratio reflects the performance of the database. Here, we can 
 This is an example of the performance data:
 
 ![Bufferpool Hit Ratio](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Bufferpool-hit-ratio.png)
+
+# Queries
+
+These are the queries this script executes:
+
+    SELECT PROD_RELEASE FROM TABLE(SYSPROC.ENV_GET_PROD_INFO())
+
+    SELECT BP_NAME, POOL_DATA_L_READS + POOL_TEMP_DATA_L_READS
+      + POOL_XDA_L_READS + POOL_TEMP_XDA_L_READS
+      + POOL_INDEX_L_READS + POOL_TEMP_INDEX_L_READS AS LOGICAL_READS,
+      POOL_DATA_P_READS + POOL_TEMP_DATA_P_READS + POOL_INDEX_P_READS + POOL_TEMP_INDEX_P_READS
+      + POOL_XDA_P_READS + POOL_TEMP_XDA_P_READS AS PHYSICAL_READS, MEMBER 
+    FROM TABLE(MON_GET_BUFFERPOOL('', -2)) AS METRICS 
+    WHERE BP_NAME NOT LIKE 'IBMSYSTEMBP%' 
