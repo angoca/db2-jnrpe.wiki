@@ -81,3 +81,12 @@ This is an example of the performance data:
 ![Database load](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-Database-load.png)
 
 You can see there is a pick around 9 am. Before that, the database was not used a lot, and the rest of the day, there were around 50 operations (commit, selects, uids) per seconds in average.
+
+# Queries
+
+These are the queries this script executes:
+
+    SELECT DBPARTITIONNUM, COMMIT_SQL_STMTS, SELECT_SQL_STMTS, UID_SQL_STMTS, 
+      POOL_DATA_P_READS, POOL_INDEX_P_READS, POOL_TEMP_DATA_P_READS,
+      POOL_TEMP_INDEX_P_READS, TOTAL_SORT_TIME, TOTAL_SORTS
+    FROM SYSIBMADM.SNAPDB
