@@ -93,3 +93,14 @@ This is an example of the performance data:
 ![IO per transaction](https://raw.githubusercontent.com/angoca/db2-jnrpe/gh-pages/images/Sample-DB2_jnrpe-IO-per-transaction.png)
 
 In the previous graph, it is possible to identify a high IO usage between midnight and 6 pm. It means, there are a lot of batch processes running.
+
+# Queries
+
+These are the queries this script executes:
+
+    SELECT PROD_RELEASE FROM TABLE(SYSPROC.ENV_GET_PROD_INFO())
+
+    SELECT DBPARTITIONNUM, COMMIT_SQL_STMTS, SELECT_SQL_STMTS, UID_SQL_STMTS, 
+      POOL_DATA_P_READS, POOL_INDEX_P_READS, POOL_TEMP_DATA_P_READS,
+      POOL_TEMP_INDEX_P_READS, TOTAL_SORT_TIME, TOTAL_SORTS
+    FROM SYSIBMADM.SNAPDB
